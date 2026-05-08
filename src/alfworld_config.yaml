@@ -1,0 +1,25 @@
+# ALFWorld Unified Adapter Configuration
+
+provider:
+  name: bigmodel
+  base_url: "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions"
+  api_key: ""  # 留空则读 BIGMODEL_CODING_PAAS_API_KEY 环境变量
+
+models:
+  task_model: "glm-4-flash"
+  # skill_model 不单独设置，技能提取复用 task_model
+
+alfworld:
+  data_root: "~/.cache/alfworld"
+  max_steps: 50
+  stagnation_limit: 6
+  history_window: 6
+
+method: trace2skill  # trace2skill | skillx
+
+rounds: 2
+
+output:
+  dir: "assets/output"
+  save_trajectories: true
+  save_skills: true
